@@ -91,8 +91,11 @@ npm run generate:placeholders
 
 ## Deploying to Cloudflare
 
+- **Platform:** Cloudflare Workers with Static Assets ([`cloudflare.config.ts`](./cloudflare.config.ts))
 - **Build command:** `npm run build`
+- **Deploy command (production `main`):** `npx cf deploy ./dist`
+- **Non-production branch previews:** `npx cf workers versions create ./dist`
 - **Output directory:** `dist`
-- **Node version:** `20+` (verified on Node `24.11.1`)
-- Every push to `main` deploys to production (`https://agenthana.com`); pull requests and other branches get automatic preview URLs.
+- **Node version:** `22+` (verified on Node `24.11.1`)
+- Every push to `main` deploys to production (`https://agenthana.com`); other branches get automatic preview URLs.
 - Raw masters in `src/assets/masters/` are never copied into `dist/` — only optimized AVIF/WebP variants and `og-default.jpg` are published.
