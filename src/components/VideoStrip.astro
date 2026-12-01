@@ -1,0 +1,62 @@
+---
+import type { VideoEntry } from '../content/schema';
+
+interface Props {
+  videos: VideoEntry[];
+}
+
+const { videos } = Astro.props;
+
+const aspectClass = (aspect: VideoEntry['aspect']) => {
+  switch (aspect) {
+    case '9:16':
+      return 'aspect-[9/16]';
+    case '4:5':
+      return 'aspect-[4/5]';
+    case '1:1':
+      return 'aspect-square';
+    default:
+      return 'aspect-video';
+  }
+};
+---
+
+{
+  videos.length > 0 && (
+    <section
+      id="motion"
+      aria-labelledby="motion-heading"
+      class="border-t border-border py-20 sm:py-28"
+    >
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mb-10">
+          <p class="label-caps text-accent">Motion</p>
+          <h2 id="motion-heading" class="mt-2 text-2xl font-light tracking-tight text-ink sm:text-3xl">
+            Short Reels &amp; Clips
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {videos.map((v) => (
+            <figure class="flex flex-col gap-3">
+              <div class={`overflow-hidden rounded-sm border border-border bg-surface ${aspectClass(v.aspect)}`}>
+                <video
+                  src={v.file.startsWith('/') ? v.file : `/videos/${v.file}`}
+                  poster={v.poster.startsWith('/') ? v.poster : `/videos/${v.poster}`}
+                  autoplay
+                  muted
+                  playsinline
+                  loop={v.loop !== false}
+                  preload="metadata"
+                  aria-label={v.title}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption class="text-sm font-normal tracking-wide text-ink-muted">{v.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

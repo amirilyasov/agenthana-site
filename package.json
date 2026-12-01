@@ -1,0 +1,27 @@
+{
+  "name": "agenthana-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent Hana — Photoreal AI-assisted imagery portfolio by Amir Ilyasov",
+  "scripts": {
+    "prepare:media": "node scripts/prepare-media.mjs",
+    "generate:placeholders": "node scripts/generate-placeholders.mjs",
+    "predev": "npm run prepare:media",
+    "dev": "astro dev",
+    "prebuild": "npm run prepare:media",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "sharp": "^0.34.1",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}

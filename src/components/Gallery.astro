@@ -1,0 +1,146 @@
+---
+import type { PreparedImage } from '../content/schema';
+
+interface Props {
+  images: PreparedImage[];
+}
+
+const { images } = Astro.props;
+
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'people', label: 'People' },
+  { id: 'places', label: 'Places' },
+  { id: 'things', label: 'Things' },
+  { id: 'upgrades', label: 'Upgrades' },
+] as const;
+---
+
+<section id="work" aria-labelledby="work-heading" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mb-10 flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="label-caps text-accent">Selected Work</p>
+      <h2 id="work-heading" class="mt-2 text-2xl font-light tracking-tight text-ink sm:text-3xl">
+        Portfolio
+      </h2>
+    </div>
+
+    <div
+      role="group"
+      aria-label="Filter portfolio by category"
+      class="flex flex-wrap items-center gap-2 sm:gap-3"
+      data-filter-bar
+    >
+      {
+        filters.map((f, idx) => (
+          <button
+            type="button"
+            data-filter={f.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`label-caps cursor-pointer rounded-sm border px-3.5 py-2 transition-colors ${
+              idx === 0
+                ? 'border-accent bg-accent/10 text-accent'
+                : 'border-transparent text-ink-muted hover:border-border hover:text-ink'
+            }`}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="gallery-masonry" data-gallery-grid>
+    {
+      images.map((img) => (
+        <figure
+          class="gallery-card group relative overflow-hidden bg-surface"
+          data-gallery-item
+          data-id={img.id}
+          data-category={img.category}
+        >
+          <button
+            type="button"
+            data-lightbox-trigger={img.id}
+            aria-label={`Open ${img.title} full screen`}
+            class="block w-full cursor-zoom-in text-left focus-visible:outline-offset-[-2px]"
+          >
+            <div
+              class="relative w-full overflow-hidden bg-surface"
+              style={`aspect-ratio: ${img.media.width} / ${img.media.height}; background-image: url("${img.media.lqip}"); background-size: cover; background-position: center;`}
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset={img.media.avifSrcset}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                />
+                <source
+                  type="image/webp"
+                  srcset={img.media.webpSrcset}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                />
+                <img
+                  src={img.media.fallbackSrc}
+                  alt={img.alt}
+                  width={img.media.width}
+                  height={img.media.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="lqip-img block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              </picture>
+
+              <!-- Hover overlay: title only -->
+              <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 pb-3.5 pt-12 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                <span class="text-sm font-normal tracking-wide text-ink">{img.title}</span>
+              </figcaption>
+            </div>
+          </button>
+        </figure>
+      ))
+    }
+  </div>
+
+  <p data-empty-filter class="hidden py-16 text-center text-sm text-ink-muted">
+    No images in this category yet.
+  </p>
+</section>
+
+<script>
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery-item]'));
+  const emptyNotice = document.querySelector<HTMLElement>('[data-empty-filter]');
+
+  const applyFilter = (category: string) => {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const match = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('hidden', !match);
+      if (match) visibleCount++;
+    });
+
+    filterButtons.forEach((btn) => {
+      const active = btn.dataset.filter === category;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('border-accent', active);
+      btn.classList.toggle('bg-accent/10', active);
+      btn.classList.toggle('text-accent', active);
+      btn.classList.toggle('border-transparent', !active);
+      btn.classList.toggle('text-ink-muted', !active);
+    });
+
+    if (emptyNotice) {
+      emptyNotice.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    window.dispatchEvent(new CustomEvent('agenthana:filter-change', { detail: { category } }));
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter || 'all');
+    });
+  });
+</script>

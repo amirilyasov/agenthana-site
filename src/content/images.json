@@ -1,0 +1,68 @@
+[
+  {
+    "id": "places-01-laundromat",
+    "title": "Laundromat, 2 a.m.",
+    "category": "places",
+    "file": "places-01-laundromat.png",
+    "alt": "Empty neighbourhood laundromat in Queens at night lit by warm tungsten and soft neon reflection",
+    "aspect": "3:2",
+    "featured": true,
+    "before": null,
+    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+  },
+  {
+    "id": "people-01-window-light",
+    "title": "Morning Window, Astoria",
+    "category": "people",
+    "file": "people-01-window-light.png",
+    "alt": "Editorial portrait bathed in directional north window light against dark plaster",
+    "aspect": "4:5",
+    "featured": true,
+    "before": null,
+    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+  },
+  {
+    "id": "things-01-espresso-bar",
+    "title": "First Pull",
+    "category": "things",
+    "file": "things-01-espresso-bar.png",
+    "alt": "Close-up of brass espresso machine steam and crema under low café lighting",
+    "aspect": "2:3",
+    "featured": false,
+    "before": null,
+    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+  },
+  {
+    "id": "places-02-rain-avenue",
+    "title": "Northern Blvd After Rain",
+    "category": "places",
+    "file": "places-02-rain-avenue.png",
+    "alt": "Wet asphalt reflecting amber streetlights along a quiet Queens boulevard at dusk",
+    "aspect": "16:9",
+    "featured": true,
+    "before": null,
+    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+  },
+  {
+    "id": "people-02-gym-shadow",
+    "title": "Chalk & Iron",
+    "category": "people",
+    "file": "people-02-gym-shadow.png",
+    "alt": "Athlete chalking hands in a dimly lit boxing and strength studio",
+    "aspect": "4:5",
+    "featured": false,
+    "before": null,
+    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+  },
+  {
+    "id": "upgrades-01-bayside-bistro",
+    "title": "Bayside Bistro — Counter Upgrade",
+    "category": "upgrades",
+    "file": "upgrades-01-bayside-bistro.png",
+    "alt": "Phone snapshot of a restaurant counter upgraded into warm, editorial evening lighting",
+    "aspect": "3:2",
+    "featured": false,
+    "before": "upgrades-01-bayside-bistro-before.png",
+    "notes": "Placeholder before/after pair — replace both files in src/assets/masters/"
+  }
+]

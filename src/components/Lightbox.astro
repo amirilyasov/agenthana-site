@@ -1,0 +1,314 @@
+---
+import type { PreparedImage } from '../content/schema';
+
+interface Props {
+  images: PreparedImage[];
+}
+
+const { images } = Astro.props;
+
+const lightboxData = images.map((img) => ({
+  id: img.id,
+  title: img.title,
+  category: img.category,
+  alt: img.alt,
+  width: img.media.width,
+  height: img.media.height,
+  avif: img.media.lightboxAvif,
+  webp: img.media.lightboxWebp,
+}));
+---
+
+<div
+  id="lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightbox-title"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 p-4 backdrop-blur-sm sm:p-8"
+  data-lightbox
+>
+  <div class="relative flex h-full w-full max-w-6xl flex-col items-center justify-between gap-4">
+    <!-- Top bar -->
+    <div class="flex w-full items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span data-lightbox-counter class="label-caps text-ink-muted">1 / {images.length}</span>
+        <span class="text-border" aria-hidden="true">·</span>
+        <span data-lightbox-category class="label-caps text-accent"></span>
+      </div>
+
+      <button
+        type="button"
+        data-lightbox-close
+        aria-label="Close full-screen viewer"
+        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-surface/80 text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Image viewport -->
+    <div
+      class="relative flex min-h-0 w-full flex-1 items-center justify-center"
+      data-lightbox-stage
+    >
+      <button
+        type="button"
+        data-lightbox-prev
+        aria-label="Previous image"
+        class="absolute left-0 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-border/80 bg-bg/80 text-ink transition-colors hover:border-accent hover:text-accent sm:left-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <picture class="flex max-h-full max-w-full items-center justify-center px-12 sm:px-16">
+        <source data-lightbox-avif type="image/avif" srcset="" />
+        <img
+          data-lightbox-img
+          src=""
+          alt=""
+          draggable="false"
+          class="max-h-[78vh] max-w-full select-none object-contain shadow-2xl"
+        />
+      </picture>
+
+      <button
+        type="button"
+        data-lightbox-next
+        aria-label="Next image"
+        class="absolute right-0 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-border/80 bg-bg/80 text-ink transition-colors hover:border-accent hover:text-accent sm:right-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Caption bar -->
+    <div class="flex w-full items-center justify-between gap-4 pb-1">
+      <h2 id="lightbox-title" data-lightbox-title class="text-sm font-normal tracking-wide text-ink sm:text-base"></h2>
+      <span class="hidden text-xs text-ink-muted sm:inline">Use ← / → or swipe · Esc to close</span>
+    </div>
+  </div>
+</div>
+
+<script id="lightbox-manifest" type="application/json" set:html={JSON.stringify(lightboxData)}></script>
+
+<script>
+  interface LightboxItem {
+    id: string;
+    title: string;
+    category: string;
+    alt: string;
+    width: number;
+    height: number;
+    avif: string;
+    webp: string;
+  }
+
+  const dialog = document.querySelector<HTMLElement>('[data-lightbox]');
+  const dataEl = document.getElementById('lightbox-manifest');
+
+  if (dialog && dataEl?.textContent) {
+    const allItems: LightboxItem[] = JSON.parse(dataEl.textContent);
+    const avifSource = dialog.querySelector<HTMLSourceElement>('[data-lightbox-avif]');
+    const imgEl = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const titleEl = dialog.querySelector<HTMLElement>('[data-lightbox-title]');
+    const categoryEl = dialog.querySelector<HTMLElement>('[data-lightbox-category]');
+    const counterEl = dialog.querySelector<HTMLElement>('[data-lightbox-counter]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+    const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+    const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+    const stageEl = dialog.querySelector<HTMLElement>('[data-lightbox-stage]');
+
+    let activeList: LightboxItem[] = allItems;
+    let currentIndex = 0;
+    let isOpen = false;
+    let lastTrigger: HTMLElement | null = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const getVisibleList = (): LightboxItem[] => {
+      const visibleIds = new Set(
+        Array.from(document.querySelectorAll<HTMLElement>('[data-gallery-item]:not(.hidden)'))
+          .map((el) => el.dataset.id)
+          .filter(Boolean)
+      );
+      const filtered = allItems.filter((item) => visibleIds.has(item.id));
+      return filtered.length > 0 ? filtered : allItems;
+    };
+
+    const renderCurrent = (updateHash = true) => {
+      const item = activeList[currentIndex];
+      if (!item || !imgEl || !avifSource) return;
+
+      avifSource.srcset = item.avif;
+      imgEl.src = item.webp;
+      imgEl.alt = item.alt;
+      imgEl.width = item.width;
+      imgEl.height = item.height;
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (categoryEl) categoryEl.textContent = item.category;
+      if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${activeList.length}`;
+
+      if (updateHash && window.location.hash !== `#${item.id}`) {
+        history.replaceState(null, '', `#${item.id}`);
+      }
+    };
+
+    const openById = (id: string, trigger?: HTMLElement | null, updateHash = true) => {
+      const visible = getVisibleList();
+      let idx = visible.findIndex((item) => item.id === id);
+      if (idx !== -1) {
+        activeList = visible;
+        currentIndex = idx;
+      } else {
+        idx = allItems.findIndex((item) => item.id === id);
+        if (idx === -1) return;
+        activeList = allItems;
+        currentIndex = idx;
+      }
+
+      lastTrigger = trigger ?? (document.activeElement as HTMLElement | null);
+      isOpen = true;
+      dialog.classList.remove('hidden');
+      dialog.classList.add('flex');
+      dialog.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      renderCurrent(updateHash);
+      closeBtn?.focus();
+    };
+
+    const close = (clearHash = true) => {
+      if (!isOpen) return;
+      isOpen = false;
+      dialog.classList.add('hidden');
+      dialog.classList.remove('flex');
+      dialog.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      if (clearHash && window.location.hash) {
+        const cleanUrl = window.location.pathname + window.location.search;
+        history.replaceState(null, '', cleanUrl);
+      }
+
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    const step = (delta: number) => {
+      if (!isOpen || activeList.length === 0) return;
+      currentIndex = (currentIndex + delta + activeList.length) % activeList.length;
+      renderCurrent(true);
+    };
+
+    // Light image protection: disable right-click ONLY on the lightbox image
+    imgEl?.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
+
+    // Gallery card triggers
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.lightboxTrigger;
+        if (id) openById(id, btn, true);
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => close(true));
+    prevBtn?.addEventListener('click', () => step(-1));
+    nextBtn?.addEventListener('click', () => step(1));
+
+    // Close when clicking backdrop outside image/controls
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target === stageEl) {
+        close(true);
+      }
+    });
+
+    // Keyboard navigation + strict focus trap
+    const focusableButtons = [closeBtn, prevBtn, nextBtn].filter(Boolean) as HTMLButtonElement[];
+
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1);
+        return;
+      }
+      if (e.key === 'Tab' && focusableButtons.length > 0) {
+        const first = focusableButtons[0];
+        const last = focusableButtons[focusableButtons.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    });
+
+    // Touch swipe support
+    stageEl?.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    stageEl?.addEventListener(
+      'touchend',
+      (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          step(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+
+    // Deep-link support: open matching #id on page load or hashchange
+    const syncFromHash = () => {
+      const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (!hashId) {
+        if (isOpen) close(false);
+        return;
+      }
+      if (allItems.some((item) => item.id === hashId)) {
+        openById(hashId, null, false);
+      }
+    };
+
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  }
+</script>

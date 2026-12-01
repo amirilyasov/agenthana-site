@@ -1,0 +1,19 @@
+# Build outputs
+dist/
+.astro/
+node_modules/
+
+# Generated responsive media (rebuilt deterministically from src/assets/masters/)
+public/media/
+public/og-default.jpg
+src/generated/
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
