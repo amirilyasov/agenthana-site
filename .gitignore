@@ -1,6 +1,7 @@
 # Build outputs
 dist/
 .astro/
+.cloudflare/
 node_modules/
 
 # Generated responsive media (rebuilt deterministically from src/assets/masters/)
