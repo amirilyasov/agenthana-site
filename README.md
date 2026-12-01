@@ -1,6 +1,6 @@
 # Agent Hana — `agenthana.com`
 
-Photoreal AI-assisted imagery portfolio by Amir Ilyasov. Built with **Astro 5 (static output)**, **TypeScript**, **Tailwind CSS v4**, and a deterministic **`sharp`** responsive media pipeline.
+Photoreal AI-assisted imagery portfolio. Built with **Astro 5 (static output)**, **TypeScript**, **Tailwind CSS v4**, and a deterministic **`sharp`** responsive media pipeline.
 
 ---
 

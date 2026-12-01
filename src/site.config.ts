@@ -24,10 +24,10 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: 'Agent Hana',
   wordmark: 'AGENT HANA',
-  byline: 'Photoreal imagery by Amir Ilyasov',
+  byline: 'Photoreal AI-assisted imagery',
   tagline: 'Real light. Real texture. Made with AI.',
   description:
-    'Photoreal, consistent AI-assisted imagery of people, places, and things for Queens local businesses and editorial projects. By Amir Ilyasov.',
+    'Photoreal, consistent AI-assisted imagery of people, places, and things for Queens local businesses and editorial projects.',
   domain: 'https://agenthana.com',
   location: 'Queens, NY',
   email: 'info@agenthana.com',
