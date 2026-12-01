@@ -8,7 +8,7 @@
     "aspect": "3:2",
     "featured": true,
     "before": null,
-    "notes": "Seedream 5.5 T2I, batch 1 (fal 01a23398-174c). Neon sign shows gibberish letters; fix edit pending."
+    "notes": "Seedream 5.5 T2I (fal 01a23398-174c) + edit removing neon lettering (fal 01a2339a-b554)."
   },
   {
     "id": "people-01-window-light",
@@ -19,7 +19,7 @@
     "aspect": "4:5",
     "featured": true,
     "before": null,
-    "notes": "Seedream 5.5 T2I, batch 1 (fal 01a23398-1752). Invented character Mara; consistency-set anchor."
+    "notes": "Seedream 5.5 T2I (fal 01a23398-1752) + Topaz HF V3 1.05x, face enhancement off (fal 01a2339a-b5a8). Invented character Mara; consistency-set anchor."
   },
   {
     "id": "things-01-espresso-bar",
@@ -34,25 +34,157 @@
   },
   {
     "id": "places-02-rain-avenue",
-    "title": "Northern Blvd After Rain",
+    "title": "Under the El, After Rain",
     "category": "places",
     "file": "places-02-rain-avenue.png",
-    "alt": "Wet asphalt reflecting amber streetlights along a quiet Queens boulevard at dusk",
+    "alt": "Elevated train tracks over a wet avenue at golden hour, sunlight and girder shadows reflecting on puddles",
     "aspect": "16:9",
     "featured": true,
     "before": null,
-    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+    "notes": "Seedream 5.5 T2I, batch 3 (fal 01a233a1-0f8e). Distant shop signs blurred, unreadable."
   },
   {
     "id": "people-02-gym-shadow",
-    "title": "Chalk & Iron",
+    "title": "Wrapping Up",
     "category": "people",
     "file": "people-02-gym-shadow.png",
-    "alt": "Athlete chalking hands in a dimly lit boxing and strength studio",
+    "alt": "Gray-bearded boxing coach wrapping his hands in red wraps under a single hard light, heavy bags in shadow",
     "aspect": "4:5",
     "featured": false,
     "before": null,
-    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+    "notes": "Seedream 5.5 T2I, batch 2 (fal 01a2339d-5525)."
+  },
+  {
+    "id": "people-03-mara-cafe",
+    "title": "Mara, Golden Hour",
+    "category": "people",
+    "file": "people-03-mara-cafe.png",
+    "alt": "Freckled woman with a dark curly bob laughing at a marble café table in low golden sunlight",
+    "aspect": "4:5",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 edit from Mara hero, batch 2 (fal 01a2339d-5521). Consistency set 2/3."
+  },
+  {
+    "id": "people-04-mara-platform",
+    "title": "Mara, Last Train",
+    "category": "people",
+    "file": "people-04-mara-platform.png",
+    "alt": "Same freckled woman in a dark wool coat on an elevated subway platform at dusk, a train blurring past",
+    "aspect": "2:3",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 edit from Mara hero, batch 2 (fal 01a2339d-5522). Consistency set 3/3."
+  },
+  {
+    "id": "people-05-barista",
+    "title": "Morning Shift",
+    "category": "people",
+    "file": "people-05-barista.png",
+    "alt": "Tattooed barista in a denim apron pulling espresso under warm pendant bulbs, steam rising",
+    "aspect": "4:5",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 2 (fal 01a2339d-5522-74a3)."
+  },
+  {
+    "id": "people-06-tailor",
+    "title": "Measure Twice",
+    "category": "people",
+    "file": "people-06-tailor.png",
+    "alt": "Elderly tailor in reading glasses measuring charcoal wool with a yellow tape on a worn cutting table",
+    "aspect": "4:5",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 2 (fal 01a2339d-5525-75d2)."
+  },
+  {
+    "id": "people-07-chef",
+    "title": "The Pass",
+    "category": "people",
+    "file": "people-07-chef.png",
+    "alt": "Chef in a white jacket placing herbs on seared fish with tweezers, kitchen steam and flames behind",
+    "aspect": "4:5",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 2 (fal 01a2339d-5537)."
+  },
+  {
+    "id": "people-08-yoga",
+    "title": "Sunrise Studio",
+    "category": "people",
+    "file": "people-08-yoga.png",
+    "alt": "Yoga instructor standing calmly in a sunlit studio with oak floors and plants on the sill",
+    "aspect": "4:5",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 2 (fal 01a2339d-5521-77c2). Form Fitness palette."
+  },
+  {
+    "id": "places-03-bakery",
+    "title": "Before Opening",
+    "category": "places",
+    "file": "places-03-bakery.png",
+    "alt": "Corner bakery window at dawn, fogged glass over shelves of crusty loaves and croissants in warm light",
+    "aspect": "3:2",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 3 (fal 01a233a1-0f2c)."
+  },
+  {
+    "id": "places-04-rooftop",
+    "title": "Blue Hour Garden",
+    "category": "places",
+    "file": "places-04-rooftop.png",
+    "alt": "Rooftop vegetable garden under string lights at blue hour, water towers and skyline behind",
+    "aspect": "3:2",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 3 (fal 01a233a1-0fff)."
+  },
+  {
+    "id": "places-05-gym-after-hours",
+    "title": "After Hours",
+    "category": "places",
+    "file": "places-05-gym-after-hours.png",
+    "alt": "Empty boutique gym lit by circular LED halo lights over black rubber floors and kettlebell racks",
+    "aspect": "3:2",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 3 (fal 01a233a1-0ff9)."
+  },
+  {
+    "id": "places-06-bistro",
+    "title": "Before Service",
+    "category": "places",
+    "file": "places-06-bistro.png",
+    "alt": "Empty candlelit bistro with white tablecloths, wine glasses and warm sconces on dark wood paneling",
+    "aspect": "3:2",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 3 (fal 01a233a1-0fe0)."
+  },
+  {
+    "id": "places-07-barbershop",
+    "title": "Chair Waiting",
+    "category": "places",
+    "file": "places-07-barbershop.png",
+    "alt": "Vintage leather and chrome barber chair in afternoon window light, clippers and combs on the counter",
+    "aspect": "3:2",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 3 (fal 01a233a1-0fe5)."
+  },
+  {
+    "id": "places-08-florist",
+    "title": "Florist in the Rain",
+    "category": "places",
+    "file": "places-08-florist.png",
+    "alt": "Florist storefront on a rainy evening, buckets of peonies and tulips reflected on the wet sidewalk",
+    "aspect": "3:2",
+    "featured": false,
+    "before": null,
+    "notes": "Seedream 5.5 T2I, batch 3 (fal 01a233a1-0fd1)."
   },
   {
     "id": "upgrades-01-bayside-bistro",

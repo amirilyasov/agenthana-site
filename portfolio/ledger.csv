@@ -1,0 +1,20 @@
+date,batch,shot_id,stage,endpoint,fal_request_id,cost_usd,result,failure_tag,notes
+2026-12-01,1,places-01-laundromat,t2i,bytedance/seedream/v5.5/text-to-image,01a23398-174c-76d0-9f5d-52a72847ce54,0.03,fail,artifact,Neon sign rendered gibberish letters
+2026-12-01,1,people-01-window-light,t2i,bytedance/seedream/v5.5/text-to-image,01a23398-1752-7520-bee1-c718baee19ea,0.03,pass,,Mara hero; identity anchor
+2026-12-01,1,things-01-espresso-bar,t2i,bytedance/seedream/v5.5/text-to-image,01a23398-16de-7791-af55-56fc6b2f8df9,0.03,pass,,Steel slightly glossy; acceptable
+2026-12-01,1,places-01-laundromat,edit,bytedance/seedream/v5.5/edit,01a2339a-b554-7352-bea3-f8384a375f2b,0.03,pass,,Sign replaced with abstract neon loop
+2026-12-01,1,people-01-window-light,upscale,fal-ai/topaz/upscale/image/precision,01a2339a-b5a8-7302-85df-9f249fc1429a,0.04,pass,,HF V3 1.05x face enhancement off; cost estimated
+2026-12-01,2,people-03-mara-cafe,edit,bytedance/seedream/v5.5/edit,01a2339d-5521-7391-bdf6-c10af97e868d,0.03,pass,,Identity holds vs hero
+2026-12-01,2,people-04-mara-platform,edit,bytedance/seedream/v5.5/edit,01a2339d-5522-7333-a829-c6e18f065079,0.03,pass,,Identity holds vs hero
+2026-12-01,2,people-05-barista,t2i,bytedance/seedream/v5.5/text-to-image,01a2339d-5522-74a3-a7d2-1a0353bc4a90,0.03,pass,,Chalkboard blurred and unreadable
+2026-12-01,2,people-02-gym-shadow,t2i,bytedance/seedream/v5.5/text-to-image,01a2339d-5525-7730-ae89-c320107b758b,0.03,pass,,Boxing coach; fills gym slot
+2026-12-01,2,people-06-tailor,t2i,bytedance/seedream/v5.5/text-to-image,01a2339d-5525-75d2-9263-b52b23e391aa,0.03,pass,,Tape ticks unreadable at size
+2026-12-01,2,people-07-chef,t2i,bytedance/seedream/v5.5/text-to-image,01a2339d-5537-7c91-8bb3-2d87f9f9078c,0.03,pass,,
+2026-12-01,2,people-08-yoga,t2i,bytedance/seedream/v5.5/text-to-image,01a2339d-5521-77c2-b3b9-95990afa9c2f,0.03,pass,,Standing pose rather than a held asana
+2026-12-01,3,places-03-bakery,t2i,bytedance/seedream/v5.5/text-to-image,01a233a1-0f2c-71c0-a7e6-6e9d9cbb321b,0.03,pass,,
+2026-12-01,3,places-02-rain-avenue,t2i,bytedance/seedream/v5.5/text-to-image,01a233a1-0f8e-79d2-8cf7-c756f14432f3,0.03,pass,,16:9; distant signs blurred and unreadable
+2026-12-01,3,places-04-rooftop,t2i,bytedance/seedream/v5.5/text-to-image,01a233a1-0fff-70b2-b7f5-e7decc736caa,0.03,pass,,
+2026-12-01,3,places-05-gym-after-hours,t2i,bytedance/seedream/v5.5/text-to-image,01a233a1-0ff9-7dc3-8fab-d2f0ceee8c5f,0.03,pass,,
+2026-12-01,3,places-06-bistro,t2i,bytedance/seedream/v5.5/text-to-image,01a233a1-0fe0-7a23-82b2-05fa5afb6782,0.03,pass,,
+2026-12-01,3,places-07-barbershop,t2i,bytedance/seedream/v5.5/text-to-image,01a233a1-0fe5-71a2-a01d-141e8f909583,0.03,pass,,
+2026-12-01,3,places-08-florist,t2i,bytedance/seedream/v5.5/text-to-image,01a233a1-0fd1-7e13-8f48-4fd31278d2b5,0.03,pass,,
