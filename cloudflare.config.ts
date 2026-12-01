@@ -5,6 +5,8 @@ export default defineConfig({
     name: 'agenthana-site',
     compatibilityDate: '2026-12-01',
     domains: ['agenthana.com'],
+    workersDev: true,
+    previewUrls: true,
     observability: {
       enabled: true,
       traces: {
