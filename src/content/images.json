@@ -4,33 +4,33 @@
     "title": "Laundromat, 2 a.m.",
     "category": "places",
     "file": "places-01-laundromat.png",
-    "alt": "Empty neighbourhood laundromat in Queens at night lit by warm tungsten and soft neon reflection",
+    "alt": "Empty laundromat at night, one washer spinning, pink neon from the front window over rows of steel machines",
     "aspect": "3:2",
     "featured": true,
     "before": null,
-    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+    "notes": "Seedream 5.5 T2I, batch 1 (fal 01a23398-174c). Neon sign shows gibberish letters; fix edit pending."
   },
   {
     "id": "people-01-window-light",
-    "title": "Morning Window, Astoria",
+    "title": "Mara, Window Light",
     "category": "people",
     "file": "people-01-window-light.png",
-    "alt": "Editorial portrait bathed in directional north window light against dark plaster",
+    "alt": "Portrait of a freckled woman with a dark curly bob in soft north window light against a dark plaster wall",
     "aspect": "4:5",
     "featured": true,
     "before": null,
-    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+    "notes": "Seedream 5.5 T2I, batch 1 (fal 01a23398-1752). Invented character Mara; consistency-set anchor."
   },
   {
     "id": "things-01-espresso-bar",
     "title": "First Pull",
     "category": "things",
     "file": "things-01-espresso-bar.png",
-    "alt": "Close-up of brass espresso machine steam and crema under low café lighting",
+    "alt": "Espresso streaming from a steel portafilter into a white cup with swirled crema, steam in warm café light",
     "aspect": "2:3",
     "featured": false,
     "before": null,
-    "notes": "Placeholder master — replace with real image in src/assets/masters/"
+    "notes": "Seedream 5.5 T2I, batch 1 (fal 01a23398-16de)."
   },
   {
     "id": "places-02-rain-avenue",
